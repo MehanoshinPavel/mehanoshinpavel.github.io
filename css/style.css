@@ -197,6 +197,7 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .figures--row { margin-top: var(--row); padding: 0 var(--pad); }
 @media (min-width: 700px) { .figures--row { grid-template-columns: repeat(3, 1fr); } }
 .figures--long dd { font-size: clamp(50px, 6vw, 120px); line-height: 1.15; white-space: nowrap; }
+.button { display: inline-block; margin-top: 1.8em; padding: 14px 18px; background: var(--text); color: var(--bg); }
 .facts { margin-top: 2em; }
 .facts > div + div { margin-top: .8em; }
 .facts dt { color: var(--muted); }

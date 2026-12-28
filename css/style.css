@@ -1,0 +1,235 @@
+/* Русский текст: Roboto Flex. Copyright 2017 The Roboto Flex Project Authors,
+   лицензия SIL Open Font License 1.1: https://openfontlicense.org */
+@font-face {
+  font-family: "Roboto Flex";
+  src: url("../fonts/roboto-flex-cyrillic.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-stretch: 25% 151%;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Roboto Flex";
+  src: url("../fonts/roboto-flex-latin.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-stretch: 25% 151%;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Английский текст: TeX Gyre Heros, свободный аналог Helvetica.
+   Лицензия GUST Font License: fonts/texgyreheros-license.txt */
+@font-face { font-family: "TeX Gyre Heros"; src: url("../fonts/texgyreheros-regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "TeX Gyre Heros"; src: url("../fonts/texgyreheros-bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
+
+/* Цвета, шрифт и отступы всего сайта меняются здесь */
+:root {
+  --bg: #fff;
+  --text: #000;
+  --muted: #666;
+  --card: #f1f1f1;
+  --font: "Roboto Flex", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --wide: 135%;
+  --light: 300;
+  --bold: 900;
+  --head: 11px;
+  --small: 10.5px;
+  --body: 12px;
+  --pad: 14px;
+  --gap: 22px;
+  --row: 44px;
+  --bar: 48px;
+}
+
+/* Helvetica уже Roboto Flex, поэтому английский текст чуть крупнее */
+html:lang(en) {
+  --font: "TeX Gyre Heros", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --light: 400;
+  --bold: 700;
+  --head: 13px;
+  --small: 11.5px;
+  --body: 13px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--light) var(--small)/1.12 var(--font);
+  font-stretch: var(--wide);
+  letter-spacing: -.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; width: 100%; height: auto; object-fit: cover; }
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; font: inherit; }
+ul { list-style: none; }
+.nowrap { white-space: nowrap; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Шапка: имя, проекты, информация */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--bar);
+  padding: 0 var(--pad);
+  background: var(--bg);
+  font: var(--bold) var(--head)/1 var(--font);
+  font-stretch: 151%;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.header a { padding: 16px 0; }
+
+/* Сетка: колонки одной ширины, фото разной высоты */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--row) var(--gap);
+  align-items: start;
+  padding: 0 var(--pad);
+}
+.roles { padding: 2px var(--pad) 22px; }
+
+.tile[hidden] { display: none; }
+.tile--main { grid-column: span 2; }
+.tile__title { margin-top: 5px; text-transform: uppercase; overflow-wrap: break-word; }
+.tile__note { margin-top: 1px; color: var(--muted); }
+.tile__more { display: inline-block; margin-top: 5px; text-decoration: underline; text-underline-offset: .2em; }
+.tile__link { display: block; }
+.tile__link:hover { text-decoration: none; }
+.tile__link:hover .tile__more { text-decoration-thickness: 2px; }
+
+/* Проект, к которому пока нет фото: тихая карточка с текстом */
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 4 / 5;
+  padding: 10px;
+  background: var(--card);
+}
+.card__figure { font-size: clamp(20px, 1.6vw, 30px); line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+
+/* Карточка с логотипом: --card задаёт фон, --logo ширину логотипа */
+.card--logo { align-items: center; justify-content: center; padding: 0; }
+.card--logo img { width: var(--logo); }
+.card--logo .on-card { mix-blend-mode: multiply; }
+.card--logo .round { border-radius: 50%; }
+
+/* Картинки в плитках чёрно-белые, под курсором становятся цветными */
+.tile__link > img, .tile .card--logo { filter: grayscale(1); transition: filter .35s ease; }
+.tile__link:focus-visible > img, .tile__link:focus-visible .card--logo { filter: none; }
+@media (hover: hover) { .tile:hover .tile__link > img, .tile:hover .card--logo { filter: none; } }
+/* На телефоне курсора нет: js/filter.js отмечает плитки, до которых долистали */
+.tile.is-lit .tile__link > img, .tile.is-lit .card--logo { filter: none; }
+@media (prefers-reduced-motion: reduce) { .tile__link > img, .tile .card--logo { transition: none; } }
+
+/* js/filter.js укладывает плитки плотно, по самой короткой колонке */
+.grid.is-packed { grid-auto-flow: dense; grid-auto-rows: 1px; row-gap: 0; }
+
+/* Фильтр по профилю: всегда внизу экрана */
+.filter {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 4px var(--pad) max(4px, env(safe-area-inset-bottom));
+  background: var(--bg);
+  font-size: var(--small);
+}
+.filter__label { margin-right: .7em; }
+.filter button {
+  padding: 11px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.filter button:not(:last-child)::after { content: "/"; margin: 0 .4em; color: var(--muted); }
+.filter button:hover,
+.filter button[aria-pressed="true"] { color: var(--text); }
+.filter button[aria-pressed="true"] span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.has-filter { padding-bottom: 130px; }
+
+/* Страница «Информация» */
+.info { display: grid; gap: 40px var(--gap); padding: 8px var(--pad) 60px; font-size: var(--body); line-height: 1.15; }
+.info__text { max-width: 32em; }
+.info__text > * + * { margin-top: 1.3em; }
+.info__photo { width: min(60vw, 260px); margin-top: 32px; }
+.info__lists > * + * { margin-top: 2.2em; }
+.jobs li + li { margin-top: .8em; }
+.info__lists li a { padding: 0; text-decoration: underline; text-underline-offset: .2em; }
+.label { color: var(--muted); }
+.info li a { display: inline-block; padding: 4px 0; }
+
+/* Страница проекта */
+.project { display: grid; gap: 28px var(--gap); padding: 8px var(--pad) 0; }
+.project__text { font-size: var(--body); line-height: 1.15; }
+.project__text h1 { margin-bottom: .3em; font-weight: var(--bold); font-stretch: 151%; line-height: 1.2; }
+.project__text p + p { margin-top: .8em; }
+.card--wide { aspect-ratio: 3 / 2; }
+.figures { display: grid; align-content: start; gap: 28px; margin: 0; }
+.figures > div { display: flex; flex-direction: column-reverse; }
+.figures dd { font-size: clamp(64px, 9vw, 180px); font-weight: var(--bold); font-stretch: 151%; line-height: .95; letter-spacing: -.03em; }
+.figures dt { margin-top: 4px; font-size: var(--body); }
+.figures--row { margin-top: var(--row); padding: 0 var(--pad); }
+@media (min-width: 700px) { .figures--row { grid-template-columns: repeat(3, 1fr); } }
+.figures--long dd { font-size: clamp(50px, 6vw, 120px); line-height: 1.15; white-space: nowrap; }
+.facts { margin-top: 2em; }
+.facts > div + div { margin-top: .8em; }
+.facts dt { color: var(--muted); }
+.facts a { text-decoration: underline; text-underline-offset: .2em; }
+.photos { margin-top: var(--row); }
+.photos > .wide { grid-column: span 2; }
+.end { display: flex; justify-content: space-between; margin-top: 72px; padding: 0 var(--pad) 32px; font-size: var(--body); }
+.end a { padding: 12px 0; }
+
+@media (min-width: 700px) {
+  :root { --gap: 32px; --row: 60px; --small: clamp(9.5px, .66vw, 13px); --body: clamp(10.5px, .72vw, 14px); --head: clamp(12.5px, .9vw, 18px); }
+  html:lang(en) { --small: clamp(11px, .76vw, 15px); --body: clamp(12px, .84vw, 16px); --head: clamp(14px, 1vw, 20px); }
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .info { grid-template-columns: 1fr 1fr; column-gap: 0; }
+  .info__text { padding-right: var(--gap); }
+}
+
+@media (min-width: 1100px) {
+  :root { --gap: 3.8vw; --row: 5.4vw; }
+  .header { display: grid; grid-template-columns: 1fr auto; column-gap: 0; }
+  .header a:first-child { justify-self: start; }
+  .header nav { width: calc(50vw - var(--pad)); }
+  .grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .project { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .project__photo { grid-column: 1 / span 4; }
+  .project__photo--narrow { grid-column: 1 / span 3; }
+  .project__text { grid-column: 5 / -1; }
+  .photos > * { grid-column: var(--at) / span var(--w); margin-top: var(--down, 0); }
+  .photos > .wide { grid-column: var(--at) / span var(--w); }
+}
+.header nav { display: flex; justify-content: space-between; gap: 18px; }
+.header__end { display: flex; gap: 14px; }
+.header .lang { font-weight: var(--light); }
+
+/* Самые узкие телефоны: буквы уже, чтобы шапка помещалась */
+@media (max-width: 359px) { :root { --head: 10.5px; } .header { font-stretch: 110%; } .header nav { gap: 12px; } .header__end { gap: 10px; } }

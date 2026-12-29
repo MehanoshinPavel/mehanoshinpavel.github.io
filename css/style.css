@@ -35,10 +35,10 @@
   --head: 11px;
   --small: 10.5px;
   --body: 12px;
-  --pad: 14px;
-  --gap: 22px;
+  --pad: 22px;
+  --gap: 10px;
   --row: 44px;
-  --bar: 48px;
+  --bar: 38px;
 }
 
 /* Helvetica уже Roboto Flex, поэтому английский текст чуть крупнее */
@@ -90,7 +90,7 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
   justify-content: space-between;
   align-items: center;
   height: var(--bar);
-  padding: 0 var(--pad);
+  padding: calc(48px - var(--bar)) var(--pad) 0;
   background: var(--bg);
   font: var(--bold) var(--head)/1 var(--font);
   font-stretch: 151%;
@@ -107,7 +107,7 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
   align-items: start;
   padding: 0 var(--pad);
 }
-.roles { padding: 2px var(--pad) 22px; }
+.roles { padding: 0 var(--pad) var(--row); }
 
 .tile[hidden] { display: none; }
 .tile--main { grid-column: span 2; }
@@ -174,7 +174,7 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .has-filter { padding-bottom: 130px; }
 
 /* Страница «Информация» */
-.info { display: grid; gap: 40px var(--gap); padding: 8px var(--pad) 60px; font-size: var(--body); line-height: 1.15; }
+.info { display: grid; gap: 40px var(--gap); padding: calc(56px - var(--bar)) var(--pad) 60px; font-size: var(--body); line-height: 1.15; }
 .info__text { max-width: 32em; }
 .info__text > * + * { margin-top: 1.3em; }
 .info__photo { width: min(60vw, 260px); margin-top: 32px; }
@@ -185,7 +185,7 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .info li a { display: inline-block; padding: 4px 0; }
 
 /* Страница проекта */
-.project { display: grid; gap: 28px var(--gap); padding: 8px var(--pad) 0; }
+.project { display: grid; gap: 28px var(--gap); padding: calc(56px - var(--bar)) var(--pad) 0; }
 .project__text { font-size: var(--body); line-height: 1.15; }
 .project__text h1 { margin-bottom: .3em; font-weight: var(--bold); font-stretch: 151%; line-height: 1.2; }
 .project__text p + p { margin-top: .8em; }
@@ -208,7 +208,7 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .end a { padding: 12px 0; }
 
 @media (min-width: 700px) {
-  :root { --gap: 32px; --row: 60px; --small: clamp(9.5px, .66vw, 13px); --body: clamp(10.5px, .72vw, 14px); --head: clamp(12.5px, .9vw, 18px); }
+  :root { --bar: 40px; --pad: 14px; --gap: 32px; --row: 60px; --small: clamp(9.5px, .66vw, 13px); --body: clamp(10.5px, .72vw, 14px); --head: clamp(12.5px, .9vw, 18px); }
   html:lang(en) { --small: clamp(11px, .76vw, 15px); --body: clamp(12px, .84vw, 16px); --head: clamp(14px, 1vw, 20px); }
   .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .info { grid-template-columns: 1fr 1fr; column-gap: 0; }
@@ -217,7 +217,7 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
 
 @media (min-width: 1100px) {
   :root { --gap: 3.8vw; --row: 5.4vw; }
-  .header { display: grid; grid-template-columns: 1fr auto; column-gap: 0; }
+  .header { display: grid; grid-template-columns: 1fr auto; align-content: center; column-gap: 0; }
   .header a:first-child { justify-self: start; }
   .header nav { width: calc(50vw - var(--pad)); }
   .grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
@@ -233,4 +233,4 @@ a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .header .lang { font-weight: var(--light); }
 
 /* Самые узкие телефоны: буквы уже, чтобы шапка помещалась */
-@media (max-width: 359px) { :root { --head: 10.5px; } .header { font-stretch: 110%; } .header nav { gap: 12px; } .header__end { gap: 10px; } }
+@media (max-width: 359px) { :root { --head: 10.5px; --pad: 16px; } html:lang(en) { --head: 12px; } .header { font-stretch: 110%; } .header nav { gap: 12px; } .header__end { gap: 10px; } }
